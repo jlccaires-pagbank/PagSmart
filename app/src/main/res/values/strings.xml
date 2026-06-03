@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PagSmart</string>
+
+    <!-- Login -->
+    <string name="welcome_title">Bem-vindo!</string>
+    <string name="welcome_subtitle">Faça login para comprar sua maquininha</string>
+    <string name="email_label">E-mail</string>
+    <string name="password_label">Senha</string>
+    <string name="forgot_password">Esqueceu a senha?</string>
+    <string name="login_button">Entrar</string>
+    <string name="no_account">Não tem uma conta?</string>
+    <string name="sign_up">Cadastre-se</string>
+    <string name="email_required">E-mail é obrigatório</string>
+    <string name="email_invalid">E-mail inválido</string>
+    <string name="password_required">Senha é obrigatória</string>
+    <string name="password_min_length">Mínimo 6 caracteres</string>
+    <string name="hide_password">Ocultar senha</string>
+    <string name="show_password">Mostrar senha</string>
+
+    <!-- Home -->
+    <string name="app_brand">PagBank</string>
+    <string name="app_subtitle">Suas Maquininhas</string>
+    <string name="tab_machines">Maquininhas</string>
+    <string name="tab_profile">Perfil</string>
+
+    <!-- Machines -->
+    <string name="machines_title">Escolha sua maquininha</string>
+    <string name="machines_subtitle">Encontre a maquininha perfeita para o seu negócio</string>
+    <string name="buy_now">Comprar agora</string>
+    <string name="tax_rate_label">Taxa a partir de %1$s</string>
+    <string name="installments_label">ou %1$dx de R$ %2$s</string>
+    <string name="retry_button">Tentar novamente</string>
+
+    <!-- Profile -->
+    <string name="phone_label">Telefone</string>
+    <string name="cpf_label">CPF</string>
+    <string name="menu_label">Menu</string>
+    <string name="my_orders">Meus pedidos</string>
+    <string name="settings">Configurações</string>
+    <string name="help_support">Ajuda e suporte</string>
+    <string name="logout">Sair</string>
+    <string name="logout_title">Sair da conta?</string>
+    <string name="logout_message">Você será desconectado do aplicativo.</string>
+    <string name="cancel">Cancelar</string>
+
+    <!-- Confirmation -->
+    <string name="confirmation_title">Confirmação do Pedido</string>
+    <string name="confirmation_subtitle">Revise seu pedido antes de continuar</string>
+    <string name="quantity_label">Quantidade</string>
+    <string name="payment_method_label">Forma de Pagamento</string>
+    <string name="credit_card">Cartão de Crédito</string>
+    <string name="pix_label">PIX</string>
+    <string name="pix_discount">5%% de desconto à vista</string>
+    <string name="order_summary">Resumo do Pedido</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="discount_pix">Desconto (PIX 5%%)</string>
+    <string name="shipping">Frete</string>
+    <string name="free_shipping">GRÁTIS</string>
+    <string name="total">Total</string>
+    <string name="continue_button">Continuar</string>
+    <string name="back_button">Voltar</string>
+
+    <!-- Delivery -->
+    <string name="delivery_title">Endereço de Entrega</string>
+    <string name="delivery_subtitle">Selecione onde deseja receber</string>
+    <string name="add_address">Adicionar novo endereço</string>
+    <string name="new_address_title">Novo Endereço</string>
+    <string name="type_label">Tipo (ex: Casa, Trabalho)</string>
+    <string name="zip_code_label">CEP</string>
+    <string name="street_label">Rua</string>
+    <string name="number_label">Número</string>
+    <string name="complement_label">Complemento</string>
+    <string name="neighborhood_label">Bairro</string>
+    <string name="city_label">Cidade</string>
+    <string name="state_label">Estado</string>
+    <string name="save_button">Salvar</string>
+    <string name="field_required">Obrigatório</string>
+    <string name="invalid_zip">CEP inválido</string>
+    <string name="free_shipping_title">Frete grátis para todo o Brasil</string>
+    <string name="free_shipping_description">Entrega em até 7 dias úteis após confirmação do pedido.</string>
+
+    <!-- Conclusion -->
+    <string name="order_confirmed">Pedido Confirmado!</string>
+    <string name="order_success_message">Seu pedido foi realizado com sucesso</string>
+    <string name="order_number_label">Número do pedido</string>
+    <string name="product_section">PRODUTO</string>
+    <string name="quantity_format">Quantidade: %1$d</string>
+    <string name="address_section">ENDEREÇO DE ENTREGA</string>
+    <string name="next_steps">Próximos passos</string>
+    <string name="step_registered">✓ Pedido registrado com sucesso</string>
+    <string name="step_payment">✓ Pagamento processado</string>
+    <string name="step_delivery">✓ Entrega em até 7 dias úteis</string>
+    <string name="back_to_home">Voltar para Home</string>
+    <string name="see_details">Ver Detalhes</string>
+    <string name="support_text">Precisa de ajuda? Fale com o suporte</string>
+    <string name="processing_order">Processando seu pedido…</string>
+    <string name="loading">Carregando…</string>
+</resources>

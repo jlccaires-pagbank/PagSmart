@@ -1,0 +1,499 @@
+FORMAT: 1A
+HOST: https://private-anon-pagbank.apiary-mock.com
+
+# PagBank Maquininhas API
+
+Nucleo P&D AI - (Desafio) API para o aplicativo de vendas de maquininhas do PagBank.
+
+## Autenticação [/auth]
+
+### Login [POST /auth/login]
+
+Realiza o login do usuário no sistema.
+
++ Request (application/json)
+
+        {
+            "email": "joao.silva@email.com",
+            "password": "senha123"
+        }
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
+            "user": {
+                "id": 1,
+                "name": "João Silva",
+                "email": "joao.silva@email.com",
+                "phone": "(11) 98765-4321",
+                "cpf": "123.456.789-00"
+            }
+        }
+
++ Response 401 (application/json)
+
+        {
+            "success": false,
+            "message": "Email ou senha inválidos"
+        }
+
+## Maquininhas [/machines]
+
+### Listar Maquininhas [GET]
+
+Retorna a lista de todas as maquininhas disponíveis para venda.
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "data": [
+                {
+                    "id": "1",
+                    "name": "Minizinha Chip 3",
+                    "price": 24.90,
+                    "image": "https://i.imgur.com/MNjQctm.png",
+                    "features": [
+                        "Chip integrado",
+                        "Bluetooth",
+                        "Bateria de longa duração"
+                    ],
+                    "installments": 12,
+                    "installmentPrice": 2.08,
+                    "taxRate": "1,99%"
+                },
+                {
+                    "id": "2",
+                    "name": "Moderninha Smart 2",
+                    "price": 249.90,
+                    "image": "https://i.imgur.com/0xZ4KzY.png",
+                    "features": [
+                        "4G e Wi-Fi",
+                        "Tela touch colorida",
+                        "Apps integrados"
+                    ],
+                    "installments": 12,
+                    "installmentPrice": 20.83,
+                    "taxRate": "1,39%"
+                },
+                {
+                    "id": "3",
+                    "name": "Moderninha Pro 2",
+                    "price": 399.90,
+                    "image": "https://i.imgur.com/FKA8Cwu.png",
+                    "features": [
+                        "Imprime comprovante",
+                        "Wi-Fi e 4G",
+                        "Tela grande"
+                    ],
+                    "installments": 12,
+                    "installmentPrice": 33.33,
+                    "taxRate": "1,19%"
+                },
+                {
+                    "id": "4",
+                    "name": "Minizinha NFC",
+                    "price": 34.90,
+                    "image": "https://i.imgur.com/507KgiE.png",
+                    "features": [
+                        "NFC",
+                        "Bluetooth",
+                        "Ultra compacta"
+                    ],
+                    "installments": 12,
+                    "installmentPrice": 2.91,
+                    "taxRate": "2,49%"
+                }
+            ]
+        }
+
+### Detalhes da Maquininha [GET /machines/{id}]
+
+Retorna os detalhes de uma maquininha específica.
+
++ Parameters
+    + id: `1` (string) - ID da maquininha
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "data": {
+                "id": "1",
+                "name": "Minizinha Chip 3",
+                "price": 24.90,
+                "image": "https://i.imgur.com/MNjQctm.png",
+                "features": [
+                    "Chip integrado",
+                    "Bluetooth",
+                    "Bateria de longa duração"
+                ],
+                "installments": 12,
+                "installmentPrice": 2.08,
+                "taxRate": "1,99%",
+                "description": "A Minizinha Chip 3 é perfeita para quem está começando a vender. Aceita todas as bandeiras de cartão e tem chip integrado."
+            }
+        }
+
++ Response 404 (application/json)
+
+        {
+            "success": false,
+            "message": "Maquininha não encontrada"
+        }
+
+## Perfil do Usuário [/user]
+
+### Obter Perfil [GET /user/profile]
+
+Retorna os dados do perfil do usuário autenticado.
+
++ Request
+    + Headers
+    
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "data": {
+                "id": 1,
+                "name": "João Silva",
+                "email": "joao.silva@email.com",
+                "phone": "(11) 98765-4321",
+                "cpf": "123.456.789-00",
+                "createdAt": "2025-01-15T10:00:00Z"
+            }
+        }
+
+### Atualizar Perfil [PUT /user/profile]
+
+Atualiza os dados do perfil do usuário.
+
++ Request (application/json)
+    + Headers
+    
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+    
+    + Body
+    
+            {
+                "name": "João Silva Santos",
+                "phone": "(11) 98765-4321"
+            }
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "message": "Perfil atualizado com sucesso",
+            "data": {
+                "id": 1,
+                "name": "João Silva Santos",
+                "email": "joao.silva@email.com",
+                "phone": "(11) 98765-4321",
+                "cpf": "123.456.789-00"
+            }
+        }
+
+## Endereços [/user/addresses]
+
+### Listar Endereços [GET]
+
+Retorna a lista de endereços do usuário.
+
++ Request
+    + Headers
+    
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "data": [
+                {
+                    "id": "1",
+                    "name": "Casa",
+                    "street": "Rua Exemplo",
+                    "number": "123",
+                    "complement": "Apto 45",
+                    "neighborhood": "Centro",
+                    "city": "São Paulo",
+                    "state": "SP",
+                    "zipCode": "01310-100",
+                    "isDefault": true
+                },
+                {
+                    "id": "2",
+                    "name": "Trabalho",
+                    "street": "Av. Paulista",
+                    "number": "1000",
+                    "complement": "Sala 501",
+                    "neighborhood": "Bela Vista",
+                    "city": "São Paulo",
+                    "state": "SP",
+                    "zipCode": "01310-200",
+                    "isDefault": false
+                }
+            ]
+        }
+
+### Adicionar Endereço [POST]
+
+Adiciona um novo endereço para o usuário.
+
++ Request (application/json)
+    + Headers
+    
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+    
+    + Body
+    
+            {
+                "name": "Casa dos Pais",
+                "street": "Rua das Flores",
+                "number": "456",
+                "complement": "Casa",
+                "neighborhood": "Jardim América",
+                "city": "São Paulo",
+                "state": "SP",
+                "zipCode": "01310-300",
+                "isDefault": false
+            }
+
++ Response 201 (application/json)
+
+        {
+            "success": true,
+            "message": "Endereço adicionado com sucesso",
+            "data": {
+                "id": "3",
+                "name": "Casa dos Pais",
+                "street": "Rua das Flores",
+                "number": "456",
+                "complement": "Casa",
+                "neighborhood": "Jardim América",
+                "city": "São Paulo",
+                "state": "SP",
+                "zipCode": "01310-300",
+                "isDefault": false
+            }
+        }
+
+### Atualizar Endereço [PUT /user/addresses/{id}]
+
+Atualiza um endereço existente.
+
++ Parameters
+    + id: `1` (string) - ID do endereço
+
++ Request (application/json)
+    + Headers
+    
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+    
+    + Body
+    
+            {
+                "name": "Casa Principal",
+                "complement": "Apto 45B"
+            }
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "message": "Endereço atualizado com sucesso"
+        }
+
+### Deletar Endereço [DELETE /user/addresses/{id}]
+
+Remove um endereço do usuário.
+
++ Parameters
+    + id: `2` (string) - ID do endereço
+
++ Request
+    + Headers
+    
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "message": "Endereço removido com sucesso"
+        }
+
+## Pedidos [/orders]
+
+### Listar Pedidos [GET]
+
+Retorna a lista de pedidos do usuário.
+
++ Request
+    + Headers
+    
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "data": [
+                {
+                    "id": 1001,
+                    "orderNumber": "PB-2026-001001",
+                    "status": "delivered",
+                    "createdAt": "2026-04-01T10:30:00Z",
+                    "total": 74.70,
+                    "items": [
+                        {
+                            "machineId": "1",
+                            "machineName": "Minizinha Chip 3",
+                            "quantity": 3,
+                            "unitPrice": 24.90
+                        }
+                    ],
+                    "paymentMethod": "credit",
+                    "address": {
+                        "street": "Rua Exemplo",
+                        "number": "123",
+                        "city": "São Paulo",
+                        "state": "SP",
+                        "zipCode": "01310-100"
+                    }
+                }
+            ]
+        }
+
+### Criar Pedido [POST]
+
+Cria um novo pedido.
+
++ Request (application/json)
+    + Headers
+    
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+    
+    + Body
+    
+            {
+                "items": [
+                    {
+                        "machineId": "1",
+                        "quantity": 2
+                    }
+                ],
+                "paymentMethod": "pix",
+                "addressId": "1"
+            }
+
++ Response 201 (application/json)
+
+        {
+            "success": true,
+            "message": "Pedido criado com sucesso",
+            "data": {
+                "id": 1002,
+                "orderNumber": "PB-2026-001002",
+                "status": "pending",
+                "total": 49.80,
+                "discount": 2.49,
+                "finalTotal": 47.31,
+                "items": [
+                    {
+                        "machineId": "1",
+                        "machineName": "Minizinha Chip 3",
+                        "quantity": 2,
+                        "unitPrice": 24.90
+                    }
+                ],
+                "paymentMethod": "pix",
+                "pixCode": "00020126580014br.gov.bcb.pix0136a1b2c3d4-e5f6-7890-abcd-ef1234567890520400005303986540547.315802BR5925PAGBANK INTERNET SA6009SAO PAULO62070503***63041D3D",
+                "pixQrCode": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+                "createdAt": "2026-04-08T14:30:00Z"
+            }
+        }
+
+### Detalhes do Pedido [GET /orders/{id}]
+
+Retorna os detalhes de um pedido específico.
+
++ Parameters
+    + id: `1001` (number) - ID do pedido
+
++ Request
+    + Headers
+    
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "data": {
+                "id": 1001,
+                "orderNumber": "PB-2026-001001",
+                "status": "delivered",
+                "createdAt": "2026-04-01T10:30:00Z",
+                "deliveredAt": "2026-04-05T16:20:00Z",
+                "total": 74.70,
+                "discount": 0,
+                "finalTotal": 74.70,
+                "items": [
+                    {
+                        "machineId": "1",
+                        "machineName": "Minizinha Chip 3",
+                        "machineImage": "https://i.imgur.com/MNjQctm.png",
+                        "quantity": 3,
+                        "unitPrice": 24.90
+                    }
+                ],
+                "paymentMethod": "credit",
+                "address": {
+                    "name": "Casa",
+                    "street": "Rua Exemplo",
+                    "number": "123",
+                    "complement": "Apto 45",
+                    "neighborhood": "Centro",
+                    "city": "São Paulo",
+                    "state": "SP",
+                    "zipCode": "01310-100"
+                },
+                "trackingCode": "BR123456789PB"
+            }
+        }
+
+## Busca de CEP [/zipcode/{cep}]
+
+### Buscar CEP [GET]
+
+Retorna os dados de endereço a partir de um CEP.
+
++ Parameters
+    + cep: `01310100` (string) - CEP sem formatação
+
++ Response 200 (application/json)
+
+        {
+            "success": true,
+            "data": {
+                "zipCode": "01310-100",
+                "street": "Avenida Paulista",
+                "neighborhood": "Bela Vista",
+                "city": "São Paulo",
+                "state": "SP"
+            }
+        }
+
++ Response 404 (application/json)
+
+        {
+            "success": false,
+            "message": "CEP não encontrado"
+        }
